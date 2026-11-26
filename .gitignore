@@ -42,3 +42,7 @@ next-env.d.ts
 node_modules/
 dist/
 .env
+
+# local server scripts
+start-server.ps1
+update-server.ps1

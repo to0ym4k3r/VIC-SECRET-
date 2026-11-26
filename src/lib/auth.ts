@@ -169,5 +169,4 @@ export function checkRateLimit(
 }
 
 // re-export cookies helper for server components if needed
-// Next 16 no longer exports ReadonlyRequestCookies from next/headers.
 export { cookies as nextCookies };

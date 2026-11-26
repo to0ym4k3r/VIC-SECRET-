@@ -63,24 +63,6 @@ export default function ProductosPage() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="header-top">
-          <div className="brand-logos">
-            <Link href="/" aria-label="Victoria's Secret inicio">
-              <img src={LOGO_VS} alt="Victoria's Secret" />
-            </Link>
-          </div>
-          <div className="header-icons">
-            <Link href="/buscar" aria-label="Buscar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      </header>
-
       <main style={{ padding: "2rem 1rem", maxWidth: "var(--container-max)", margin: "0 auto" }}>
         <h1 style={{ fontFamily: "var(--font-primary)", fontSize: "1.75rem", marginBottom: "1.5rem", color: "var(--color-dark)" }}>
           Productos

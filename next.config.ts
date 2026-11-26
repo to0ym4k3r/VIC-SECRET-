@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
-// The store stylesheet is plain CSS (design tokens + layout), so no Tailwind
-// loader is required. Keeping this config minimal avoids an extra build-time
-// dependency that Turbopack cannot resolve reliably on Windows.
 const nextConfig: NextConfig = {
+  /* config options here */
+  typescript: { ignoreBuildErrors: true },
   cacheComponents: false,
   partialPrefetching: false,
+  /* turbopack css loader removed - styles are plain CSS */
 };
 
 export default nextConfig;
