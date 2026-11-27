@@ -1,0 +1,35 @@
+
+services:
+  vitoria-rec-web:
+    build: .
+    container_name: victoria-rec_web
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Puerto libre en la VPS : Puerto interno de tu contenedor
+      - "3006:3000"
+    networks:
+      - victoria-rec_network
+
+  # Si tu app necesita su propia base de datos aislada:
+  victoria-rec-db:
+    image: postgres:16-alpine
+    container_name: victoria-rec_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mi_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass_seguro
+    volumes:
+      - victoria-rec_data:/var/lib/postgresql/data
+    # No abras el puerto de Postgres a internet; déjalo solo en su red interna
+    networks:
+      - victoria-rec_network
+
+networks:
+  victoria-rec_network:
+    name: mi_app_network
+
+volumes:
+  victoria-rec_data:
