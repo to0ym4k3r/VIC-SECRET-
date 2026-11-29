@@ -1,58 +1,42 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
-const HERO_IMAGES = [
-  "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/d8f1a231-dcf6-4394-b05f-d573cd30519e___45ec8cae58ad597a73cf657a6ce95006.jpg?width=750&aspect=true",
-  "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/72528097-905c-4caf-8ece-dcae4c3ce8c8___b8672e998a887c8156df5ea810f0c529.jpg?width=750&aspect=true",
-  "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/586f2166-de43-466b-ac21-f5fe7cb22815___8d118473d0863f5c25604987a87efe55.jpg?width=750&aspect=true",
-];
-
-const PROMO_1 = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/574ce5d4-14a1-4e10-af3f-1a626bdeb783___d1f74aa2cb36484d549918d2574acd21.jpg?width=750&aspect=true";
-const PROMO_2 = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/5b652589-d1d7-4178-af34-ddb6bb85d7a7___131218b020443db723dd998ab8a6a3dc.jpg?width=750&aspect=true";
+const HERO_IMAGE = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/60b5f3bd-08c7-457a-967f-e4848d07f810___334f546ef598f96858652c4839f918c3.jpg?width=750&aspect=true";
+const PROMO_BW = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/8ff25006-0b4e-435b-80a7-e2fd40392aab___64cf31a3193ae579e7a9b96de3c0f9ed.jpg?width=750&aspect=true";
+const PROMO_1 = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/99b95630-d487-4c05-8a77-e5822018d718___af81569921f88140873d590125121c8f.jpg?width=750&aspect=true";
+const PROMO_2 = "https://victoriasecretfape.vtexassets.com/assets/vtex.file-manager-graphql/images/7c9ad017-e49f-42f3-89f9-d4166c64dbd9___b2d030489c06782783668b52bdea260e.jpg?width=750&aspect=true";
 
 export default function Home() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <>
       <main>
-        <section className="hero" aria-label="Banner principal">
-          <div className="carousel">
-            <div className="carousel-track" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-              {HERO_IMAGES.map((src, i) => (
-                <div className="carousel-slide" key={i}>
-                  <Link href="/victorias-secret/lo-nuevo">
-                    <img src={src} alt={`Victoria's Secret - Banner ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
-                  </Link>
-                </div>
-              ))}
-            </div>
-            <button className="carousel-btn carousel-btn--prev" aria-label="Anterior" onClick={() => setCurrentSlide((prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
-            </button>
-            <button className="carousel-btn carousel-btn--next" aria-label="Siguiente" onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_IMAGES.length)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
-            </button>
-            <div className="carousel-dots" role="tablist" aria-label="Diapositivas">
-              {HERO_IMAGES.map((_, i) => (
-                <button key={i} className={`carousel-dot ${i === currentSlide ? "active" : ""}`} role="tab" aria-selected={i === currentSlide} aria-label={`Diapositiva ${i + 1}`} onClick={() => setCurrentSlide(i)} />
-              ))}
-            </div>
-          </div>
+        {/* Christmas / delivery message */}
+        <div style={{ background: "var(--color-dark)", color: "var(--color-white)", textAlign: "center", padding: "0.5rem 1rem", fontSize: "0.85rem", fontFamily: "var(--font-primary)" }}>
+          ¡Recibe tus regalos de Navidad a tiempo! Pide con Delivery hasta el 12 de diciembre, Pickit hasta el 14 de diciembre o retiro en tienda hasta el 16 de diciembre.
+        </div>
+
+        {/* Hero Black Weekend */}
+        <section className="hero" aria-label="Black Weekend">
+          <Link href="/black-friday">
+            <img src={HERO_IMAGE} alt="Black Weekend - Victoria's Secret" style={{ width: "100%", height: "auto" }} />
+          </Link>
         </section>
 
+        {/* Black Weekend categories */}
+        <section className="bw-categories" aria-label="Categorías Black Weekend" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem", padding: "1.5rem 1rem" }}>
+          {["Sleep", "Bras & Bralettes", "Fine Fragrance", "Panties", "Mist y Lociones", "Ropa Casual"].map((cat) => (
+            <Link key={cat} href="/black-friday" style={{ padding: "0.5rem 1rem", background: "var(--color-dark)", color: "var(--color-white)", borderRadius: "var(--radius-md)", fontSize: "0.85rem", fontFamily: "var(--font-primary)", fontWeight: 600 }}>
+              {cat}
+            </Link>
+          ))}
+        </section>
+
+        {/* Promo banners */}
         <section className="promo-section" aria-label="Dulces Sueños en Satén">
           <div className="container">
-            <Link href="/victorias-secret/satin" className="promo-card-link">
+            <Link href="/victorias-secret/black-weekend/pijamas-and-lingerie" className="promo-card-link">
               <article className="promo-card">
                 <img src={PROMO_1} alt="Dulces Sueños en Satén" loading="lazy" />
                 <div className="promo-card__overlay">
@@ -66,7 +50,7 @@ export default function Home() {
 
         <section className="promo-section" aria-label="Bras de Temporada">
           <div className="container">
-            <Link href="/victorias-secret/vs-bras" className="promo-card-link">
+            <Link href="/black-friday/fine-fragrance" className="promo-card-link">
               <article className="promo-card">
                 <img src={PROMO_2} alt="Bras de Temporada - Nuevo FlexFactor Balconette" loading="lazy" />
                 <div className="promo-card__overlay">

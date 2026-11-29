@@ -22,7 +22,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="snow" aria-hidden="true" />
         <Header />
         <main>{children}</main>
         <Footer />
