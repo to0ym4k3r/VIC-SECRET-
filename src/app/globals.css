@@ -401,3 +401,33 @@ small { font-size: var(--font-size-md); color: var(--color-dark); }
 
 .hero, .promo-section { animation: fadeInUp 0.8s ease; }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Home v2 ---------- */
+.hero { position: relative; width: 100%; overflow: hidden; }
+.hero-media { width: 100%; }
+.hero-img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+.hero:hover .hero-img { transform: scale(1.02); }
+.hero-overlay { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); width: 100%; max-width: 75rem; padding: 0 1rem; }
+.hero-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hero-cat-btn { padding: 0.5rem 1rem; background: rgba(255,255,255,0.9); color: var(--color-dark); border-radius: var(--radius-md); font-family: var(--font-primary); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: background 0.3s ease, transform 0.2s ease; }
+.hero-cat-btn:hover { background: var(--color-white); transform: translateY(-2px); }
+
+.panties-banner { width: 100%; overflow: hidden; }
+.promo-img-full { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+.panties-banner:hover .promo-img-full { transform: scale(1.02); }
+
+.promo-row { padding: 1.5rem 0; }
+.promo-row-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 75rem; margin: 0 auto; padding: 0 1rem; }
+.promo-half { position: relative; overflow: hidden; border-radius: var(--radius-md); display: block; }
+.promo-half img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+.promo-half:hover img { transform: scale(1.03); }
+.promo-half__overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); color: var(--color-white); font-family: var(--font-primary); }
+.promo-half__overlay h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.promo-half__overlay p { font-size: 0.85rem; margin-bottom: 0.25rem; }
+.promo-half__overlay span { display: inline-block; margin-top: 0.4rem; padding: 0.35rem 0.8rem; background: var(--color-white); color: var(--color-dark); border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+
+@media (max-width: 768px) {
+  .promo-row-inner { grid-template-columns: 1fr; }
+  .hero-cats { gap: 0.4rem; }
+  .hero-cat-btn { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+}
