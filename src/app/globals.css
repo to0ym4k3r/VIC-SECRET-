@@ -371,3 +371,33 @@ small { font-size: var(--font-size-md); color: var(--color-dark); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Home animations & sizing ---------- */
+.hero { width: 100%; overflow: hidden; }
+.hero-link { display: block; }
+.hero-img { width: 100%; height: auto; max-width: 750px; margin: 0 auto; display: block; transition: transform 0.4s ease; }
+.hero-img:hover { transform: scale(1.02); }
+
+.bw-categories { padding: 1.5rem 1rem; }
+.bw-cat-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 75rem; margin: 0 auto; }
+.bw-cat-btn { padding: 0.5rem 1rem; background: var(--color-dark); color: var(--color-white); border-radius: var(--radius-md); font-family: var(--font-primary); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: background 0.3s ease, transform 0.2s ease; }
+.bw-cat-btn:hover { background: var(--color-accent); transform: translateY(-2px); }
+
+.promo-section { padding: 1.5rem 0; }
+.promo-card { position: relative; overflow: hidden; border-radius: var(--radius-md); }
+.promo-card-link { display: block; }
+.promo-img { width: 100%; height: auto; max-width: 750px; margin: 0 auto; display: block; transition: transform 0.4s ease; }
+.promo-card:hover .promo-img { transform: scale(1.03); }
+.promo-card__overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent); color: var(--color-white); font-family: var(--font-primary); }
+.promo-card__title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+.promo-card__cta { display: inline-block; margin-top: 0.5rem; padding: 0.4rem 1rem; background: var(--color-white); color: var(--color-dark); border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; transition: background 0.3s ease; }
+.promo-card__cta:hover { background: var(--color-accent); color: var(--color-white); }
+
+.cta-btn { display: inline-block; padding: 0.75rem 2rem; background: var(--color-dark); color: var(--color-white); font-family: var(--font-primary); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: var(--radius-md); transition: background 0.3s ease, transform 0.2s ease; }
+.cta-btn:hover { background: var(--color-accent); transform: translateY(-2px); }
+
+.promo-bar { animation: fadeInDown 0.6s ease; }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero, .promo-section { animation: fadeInUp 0.8s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
